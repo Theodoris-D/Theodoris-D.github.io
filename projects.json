@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "crash-triage-agent",
+    "visible": true,
+    "kind": "project",
+    "title": "Crash-Triage Agent",
+    "nav_label": "Crash-Triage",
+    "teaser": "MCP, GDB, prompt injection",
+    "card": {
+      "kicker": "Nov 2026 · Solo project",
+      "summary": "An LLM agent drives GDB and AddressSanitizer over MCP, patches the crash and verifies the patch. Hardened against prompt injection.",
+      "big": "23/24",
+      "big_class": "big",
+      "details": [
+        "verified patches over two runs of a 12-case C benchmark (Claude Haiku 5.5). Baseline without LLM: 0/12.",
+        "Hybrid retrieval (BM25 + bge-small, ChromaDB): CWE lookup 52 % → 61 % on 288 NVD CVEs; end-to-end CWE naming barely moves."
+      ],
+      "limit": "CWE naming 9/12, only ties a sanitizer parser."
+    },
+    "llms": {
+      "title": "Crash-Triage Agent",
+      "text": "LLM agent + GDB/ASan over MCP; 23/24 verified patches over two runs; prompt-injection defences"
+    },
+    "markdown": "### Crash-Triage Agent (Nov 2026, solo) — [case study](projects/crash-triage-agent.md)\nLLM agent driving GDB and AddressSanitizer through an 8-tool MCP server: root cause, CWE, patch, verification by recompiling and re-running.\n- Result: 23/24 patches stop the crash and pass functional tests over two runs (12/12, then 11/12; 12-case C benchmark, Claude Haiku 5.5); non-LLM baseline: 0/12.\n- Prompt injection on the real model: 0/27 attacks succeeded with defences off and on (cases c01–c03); the payloads are too easy for this model, so the defences' effect is not measured.\n- Retrieval: hybrid BM25 + bge-small embeddings (ChromaDB) lifts CWE lookup top-1 from 52 % to 61 % on 288 NVD CVEs, but end-to-end CWE naming barely moves (18 → 19/24).\n- Limits: CWE naming 9/12, only ties a sanitizer parser; patch quality beyond the tests not assessed; defences' effect not measurable with current payloads.\n- Code: https://github.com/Theodoris-D/crash-triage-agent"
+  },
+  {
+    "slug": "qemu-snapshot-restore",
+    "visible": false,
+    "kind": "project",
+    "title": "QEMU snapshot restore",
+    "nav_label": "QEMU",
+    "teaser": "KVM, fuzzing, five restore modes",
+    "card": {
+      "kicker": "Spring 2026 · EURECOM",
+      "summary": "A harness that benchmarks five ways to restore a VM snapshot between fuzzing inputs. With Frédéric Kah.",
+      "big": "≈ 50 ms",
+      "big_class": "big",
+      "details": [
+        "copy-on-write restore at any guest size, vs 3.7 – 23.9 s for a plain loadvm."
+      ],
+      "limit": "synthetic write pattern; thresholds shift 3× between machines."
+    },
+    "llms": {
+      "title": "QEMU snapshot restore",
+      "text": "EURECOM semester project; five VM restore strategies for fuzzing; cow ≈ 50 ms restore, crossover ≈ 100 MB dirty"
+    },
+    "markdown": "### QEMU snapshot restore (Spring 2026, EURECOM, with Frédéric Kah) — [case study](projects/qemu-snapshot-restore.md)\nHost-driven harness benchmarking five QEMU snapshot-restore strategies for snapshot-based fuzzing.\n- Copy-on-write restore ≈ 50 ms at any guest size vs 3.7 – 23.9 s for plain loadvm; up to 27 iter/s.\n- Hotreload from host RAM overtakes copy-on-write above ≈ 100 MB of dirty memory (server).\n- Limits: synthetic write pattern; thresholds shift 3× between machines."
+  },
+  {
+    "slug": "verifiable-aggregation",
+    "visible": true,
+    "kind": "project",
+    "title": "Verifiable secure aggregation",
+    "nav_label": "Aggregation",
+    "teaser": "Rust, pairings, 24 benchmarks",
+    "card": {
+      "kicker": "Fall 2025 · EURECOM",
+      "summary": "An untrusted server sums encrypted vectors without seeing them; anyone can verify the sum. Rust; in a paper under submission.",
+      "big": "0.9 s",
+      "big_class": "big",
+      "details": [
+        "to verify 100 users × 100 dimensions (aggregation: 0.7 s)."
+      ],
+      "limit": "OPRF key binding is a prototype (simulated ZK proof)."
+    },
+    "llms": {
+      "title": "Verifiable secure aggregation",
+      "text": "PUDA over vectors in Rust; verify 0.9 s at 100 users × 100 dims"
+    },
+    "markdown": "### Verifiable secure aggregation for federated learning (Fall 2025, EURECOM) — [case study](projects/verifiable-aggregation.md)\nWith Prof. Melek Önen and Prof. Antonio Faonio. An untrusted server sums encrypted vectors; anyone can verify the sum. PUDA (CANS 2015) extended to vectors, with OPRF key binding. Rust, Arkworks, BLS12-381. Used in a paper under submission.\n- 100 users × 100 dims: verify 0.9 s, aggregate 0.7 s, 0.19 s per user to encrypt (24 configurations).\n- Limits: OPRF key binding is a prototype (simulated ZK proof); sums bounded by a 2^16 discrete-log table.\n- Code: https://github.com/Theodoris-D/puda-verifiable-aggregation"
+  },
+  {
+    "slug": "bitcoin-graph",
+    "visible": true,
+    "kind": "internship",
+    "title": "Bitcoin transaction graph",
+    "nav_label": "Bitcoin graph",
+    "teaser": "Inria, 31.5 M nodes",
+    "card": {
+      "kicker": "Jun – Jul 2025 · Inria",
+      "summary": "Validated a parallel extractor over 500,000+ runs, then showed spectral clustering fails here, pointing the team to GNNs.",
+      "big": "31.5 M → 816 k",
+      "big_class": "big mid",
+      "details": [
+        "nodes around illicit addresses, after removing hubs."
+      ],
+      "limit": "no ground truth on which addresses share an owner."
+    },
+    "llms": {
+      "title": "Bitcoin transaction graph",
+      "text": "Inria internship; 31.5 M → 816 k nodes; spectral clustering fails (99.75 % in one cluster)"
+    },
+    "markdown": "### Bitcoin transaction graph (Jun – Jul 2025, Inria) — [case study](projects/bitcoin-graph.md)\nValidated a Numba-parallelised extraction routine (500,000+ runs, five graph families, 0 divergences). Subgraph around illicit addresses: 31.5 M → 816 k nodes after hub filtering. Spectral clustering fails (one cluster holds 99.75 %), which led the team towards graph neural networks."
+  }
+]
